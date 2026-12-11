@@ -1,24 +1,18 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        //so shd i create another vector that would just hold the indices
+        unordered_map<int,int> yp;
 
-        vector<int> temp;
-        //ig i need to add every possible combination
-        for(int i=0;i<nums.size()-1;i++)
+        for(int i=0;i<nums.size();i++)
         {
-            for(int j=i+1;j<nums.size();j++)
+            int compli=target-nums[i];
+            if(yp.count(compli))
             {
-                if(nums[i]+nums[j]==target)
-                 {
-                 temp.push_back(i);
-                 temp.push_back(j);
-                }
+                return{yp[compli],i};
             }
-            //if(nums[i]+nums[i+1]==target)
-           
-           
+
+            yp[nums[i]]=i;
         }
-        return temp;
+        return {};
     }
 };

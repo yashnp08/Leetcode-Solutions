@@ -10,14 +10,47 @@ public:
     //         sort(nums1.begin(),nums1.end());
     //     }
     // }
-     int j=0;
+    //m1
+    vector<int> temp;
+    int i=0;
+    int j=0;
 
-     for(int i=m;i<nums1.size();i++)
-     {
-        nums1[i]=nums2[j];
-        j++;
-     }
+    while(i<m && j<n)
+    {
+        if(nums1[i]<nums2[j])
+        {
+            temp.push_back(nums1[i]);
+            i++;
+        } 
 
-     sort(nums1.begin(),nums1.end());
+        else
+        {
+            temp.push_back(nums2[j]);
+            j++;
+        }
     }
+
+    while(i<m)
+    {
+        temp.push_back(nums1[i]);
+        i++;
+    }
+    while(j<n)
+    {
+        temp.push_back(nums2[j]);
+        j++;
+    }
+   nums1=temp;
+
+    //m2
+    //  int j=0;
+
+    //  for(int i=m;i<nums1.size();i++)
+    //  {
+    //     nums1[i]=nums2[j];
+    //     j++;
+    //  }
+
+ }   //  sort(nums1.begin(),nums1.end());
+    // }
 };
